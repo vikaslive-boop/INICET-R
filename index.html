@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INICET Rankers Dashboard - DBMCI Top Performers Analytics 2025</title>
+    <meta name="description" content="Comprehensive insights and analytics for INICET top rankers - DBMCI 2025">
+    <meta name="keywords" content="INICET, DBMCI, Medical PG, Rankers, AIIMS, JIPMER, PGI">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <style>
+        /* ================================
+           CSS RESET & BASE
+        =================================*/
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Premium Light Color Palette */
+            --bg-body: #f8fafc;
+            --bg-elevated: #ffffff;
+            --bg-card: #ffffff;
+            --bg-sidebar: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            --bg-hero: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a365d 100%);
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-light: #f8fafc;
+            
+            /* Professional Accent Colors */
+            --accent-blue: #3b82f6;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-cyan: #06b6d4;
+            --accent-violet: #8b5cf6;
+            --accent-teal: #14b8a6;
+            
+            /* Gradient Presets */
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #6366f1);
+            --gradient-success: linear-gradient(135deg, #10b981, #14b8a6);
+            --gradient-warm: linear-gradient(135deg, #f59e0b, #f97316);
+            --gradient-cool: linear-gradient(135deg, #06b6d4, #3b82f6);
+            --gradient-premium: linear-gradient(135deg, #6366f1, #8b5cf6);
+            
+            /* Borders & Shadows */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.15);
+            
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ================================
+           LAYOUT
+        =================================*/
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            max-width: 1600px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ================================
+           SIDEBAR
+        =================================*/
+        .sidebar {
+            background: var(--bg-sidebar);
+            padding: 2rem 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                position: static;
+                height: auto;
+                padding: 1.5rem;
+            }
+        }
+
+        .brand {
+            margin-bottom: 2.5rem;
+        }
+
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .brand-subtitle {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            transform: translateX(4px);
+        }
+
+        .nav-link .nav-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            flex-shrink: 0;
+        }
+
+        /* Sidebar Stats */
+        .sidebar-stats {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sidebar-stats-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+        }
+
+        .mini-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .mini-stat {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .mini-stat:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mini-stat-label {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-bottom: 0.375rem;
+            font-weight: 500;
+        }
+
+        .mini-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .mini-stat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.625rem;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: var(--radius-full);
+            font-size: 0.65rem;
+            color: #6ee7b7;
+            font-weight: 600;
+        }
+
+        /* ================================
+           MAIN CONTENT
+        =================================*/
+        .main-content {
+            padding: 2rem 2.5rem;
+            background: var(--bg-body);
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Hero Header */
+        .hero-header {
+            background: var(--bg-hero);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.15), transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40%;
+            height: 60%;
+            background: radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1), transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.25rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle-line {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #a5b4fc;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            color: #e2e8f0;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .hero-metric {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.875rem 1.25rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-metric-icon {
+            font-size: 1.25rem;
+        }
+
+        .hero-metric-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .hero-metric-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-left: 0.25rem;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .section-tagline {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Cards Base */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-medium);
+        }
+
+        /* ================================
+           STATS GRID
+        =================================*/
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-blue);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.375rem;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .stat-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.375rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.375rem;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(99, 102, 241, 0.08));
+            color: var(--accent-blue);
+        }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(20, 184, 166, 0.08));
+            color: var(--accent-emerald);
+        }
+
+        .stat-icon.amber {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(249, 115, 22, 0.08));
+            color: var(--accent-amber);
+        }
+
+        .stat-icon.rose {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(239, 68, 68, 0.08));
+            color: var(--accent-rose);
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-fill.blue { background: var(--gradient-cool); }
+        .progress-fill.green { background: var(--gradient-success); }
+        .progress-fill.amber { background: var(--gradient-warm); }
+        .progress-fill.rose { background: linear-gradient(135deg, #f43f5e, #ef4444); }
+
+        /* ================================
+           RANK DISTRIBUTION
+        =================================*/
+        .rank-distribution-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .rank-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.25rem;
+        }
+
+        .rank-card-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .rank-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .rank-badge {
+            min-width: 85px;
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .rank-badge.rb-1 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+        .rank-badge.rb-2 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+        .rank-badge.rb-3 { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+        .rank-badge.rb-4 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+
+        .rank-bar-track {
+            flex: 1;
+            height: 10px;
+            background: #f1f5f9;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .rank-bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .rank-bar-fill span {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .rank-count {
+            min-width: 40px;
+            text-align: right;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-indigo);
+        }
+
+        /* ================================
+           PLANS GRID
+        =================================*/
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-base);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-blue);
+        }
+
+        .plan-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .plan-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        .plan-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .plan-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(20, 184, 166, 0.08));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-emerald);
+        }
+
+        /* ================================
+           CHARTS GRID
+        =================================*/
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        /* ================================
+           F2F CENTERS
+        =================================*/
+        .centers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .center-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .center-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-amber);
+        }
+
+        .center-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .center-title span:first-child {
+            font-size: 1.25rem;
+        }
+
+        .center-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        .center-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.625rem 0.875rem;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            border-left: 3px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .center-item:hover {
+            background: #f1f5f9;
+            border-left-color: var(--accent-blue);
+            transform: translateX(4px);
+        }
+
+        .center-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .count-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.625rem;
+            border-radius: var(--radius-full);
+            color: #ffffff;
+        }
+
+        .count-badge.high { background: linear-gradient(135deg, #ef4444, #f97316); }
+        .count-badge.mid { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .count-badge.low { background: linear-gradient(135deg, #10b981, #14b8a6); }
+        .count-badge.min { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+
+        /* ================================
+           CENTER BUBBLES - KEEPING YOUR DESIGN
+        =================================*/
+        .bubbles-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-top: 1.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .bubble-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        .center-bubble {
+            position: relative;
+            min-width: 120px;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-full);
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            cursor: default;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: all var(--transition-base);
+        }
+
+        .center-bubble:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .bubble-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f43f5e, #ef4444);
+            border: 3px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(244, 63, 94, 0.4);
+        }
+
+        /* ================================
+           INTERVIEWS
+        =================================*/
+        .interviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .interview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interview-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-cool);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-base);
+        }
+
+        .interview-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-cyan);
+        }
+
+        .interview-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .interview-header {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .interview-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, #10b981, #06b6d4, #6366f1, #10b981);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.125rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            flex-shrink: 0;
+        }
+
+        .interview-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .spotlight-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.125rem 0.5rem;
+            margin-left: 0.375rem;
+            border-radius: var(--radius-full);
+            font-size: 0.625rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f43f5e, #f97316);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(244, 63, 94, 0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px rgba(244, 63, 94, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(244, 63, 94, 0.7); }
+        }
+
+        .interview-rank {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(20, 184, 166, 0.08));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-emerald);
+        }
+
+        .interview-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .interview-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .youtube-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .youtube-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+        }
+            /* ================================
+   RANKERS APPRECIATION
+================================ */
+.appreciation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.app-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.app-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--accent-blue);
+}
+
+.app-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+/* ================================
+   RANKERS APPRECIATION – MASONRY
+================================ */
+.appreciation-masonry {
+    column-count: 3;
+    column-gap: 1rem;
+}
+
+.app-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 18px; /* softer rounded crop */
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); /* light premium shadow */
+    cursor: pointer;
+
+    /* for fade-in (JS will trigger) */
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out,
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+}
+
+.app-card:hover {
+    transform: translateY(8px) scale(1.01); /* slight lift + scale */
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.15);
+    border-color: var(--accent-blue);
+}
+
+.app-card img.app-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease-out; /* hover zoom */
+}
+
+.app-card:hover img.app-img {
+    transform: scale(1.04); /* smooth zoom */
+}
+
+
+/* Responsive columns */
+@media (max-width: 1200px) {
+    .appreciation-masonry {
+        column-count: 3;
+    }
+}
+
+@media (max-width: 900px) {
+    .appreciation-masonry {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .appreciation-masonry {
+        column-count: 1;
+    }
+}
+
+        /* ================================
+           TESTIMONIALS
+        =================================*/
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .testimonial-card {
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+            border: 1px solid transparent;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            right: 15px;
+            font-size: 5rem;
+            opacity: 0.12;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-rank {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.08);
+            color: #0f172a;
+            margin-bottom: 0.625rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        /* Testimonial Color Variants */
+        .testimonial-rose {
+            background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+        }
+
+        .testimonial-cyan {
+            background: linear-gradient(135deg, #ecfeff, #cffafe);
+        }
+
+        .testimonial-amber {
+            background: linear-gradient(135deg, #fefce8, #fef3c7);
+        }
+
+        .testimonial-emerald {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        }
+
+        .testimonial-violet {
+            background: linear-gradient(135deg, #b596e6, #b29ed4);
+            color: #f8fafc;
+        }
+
+        .testimonial-violet .testimonial-rank {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fef3c7;
+        }
+
+        .testimonial-violet .testimonial-text {
+            color: #e2e8f0;
+        }
+
+        .testimonial-span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-span-2 {
+                grid-column: span 1;
+            }
+        }
+
+        /* Highlight Styles */
+        .highlight {
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline;
+        }
+
+        .highlight-yellow {
+            background: #fef08a;
+            color: #1e293b;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-orange {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            color: #ffffff;
+            border-radius: var(--radius-full);
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .highlight-shadow {
+            background: transparent;
+            color: #0f172a;
+            text-shadow: 2px 2px 0 #fef08a;
+        }
+
+        .testimonial-violet .highlight-yellow {
+            background: #a5f3fc;
+            color: #0f172a;
+        }
+
+        .testimonial-violet .highlight-shadow {
+            text-shadow: 2px 2px 0 #a5f3fc;
+        }
+
+        /* ================================
+           FOOTER
+        =================================*/
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ================================
+           ANIMATIONS
+        =================================*/
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h1 class="brand-title">INICET Rankers</h1>
+            <p class="brand-subtitle">DBMCI • 2025</p>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-label">Navigation</p>
+            <nav class="nav-list">
+    <a href="#overview" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>Overview</span>
+    </a>
+    <a href="#plans" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>Plans</span>
+    </a>
+    <a href="#charts" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>Charts</span>
+    </a>
+    <a href="#centers" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>F2F Centers</span>
+    </a>
+    <a href="#interviews" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>Interviews</span>
+    </a>
+    <!-- ✅ New item -->
+    <a href="#appreciation" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>Rankers Appreciation</span>
+    </a>
+    <a href="#testimonials" class="nav-link">
+        <span class="nav-icon"></span>
+        <span>Testimonials</span>
+    </a>
+</nav>
+
+        </div>
+
+        <div class="sidebar-stats">
+            <p class="sidebar-stats-title">Rank 1-1000</p>
+            <div class="mini-stats-grid">
+                <div class="mini-stat">
+                    <p class="mini-stat-label">Total Rankers</p>
+                    <p class="mini-stat-value">56</p>
+                    <span class="mini-stat-badge">🏅 Top 1K</span>
+                </div>
+                <div class="mini-stat">
+                    <p class="mini-stat-label">Top 100</p>
+                    <p class="mini-stat-value">10</p>
+                    <span class="mini-stat-badge">17.9%</span>
+                </div>
+                <div class="mini-stat">
+                    <p class="mini-stat-label">101-500</p>
+                    <p class="mini-stat-value">27</p>
+                </div>
+                <div class="mini-stat">
+                    <p class="mini-stat-label">501-1000</p>
+                    <p class="mini-stat-value">19</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Hero Header -->
+        <header class="hero-header animate-fade-in">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">INICET Rankers</h1>
+                    <p class="hero-subtitle-line">DBMCI • November 2025</p>
+                    <p class="hero-description">
+                         Insights into top performers • Rank 1 – 1000 • DBMCI Rankers Only
+                    </p>
+                    <div class="hero-tags">
+                        <span class="hero-tag">INICET November 2025</span>
+                        <!-- <span class="hero-tag">AIIMS • JIPMER • PGI</span> -->
+                        <!-- <span class="hero-tag">F2F • Live • Pre-recorded</span> -->
+                    </div>
+                </div>
+                <div class="hero-metrics">
+                    <div class="hero-metric">
+                        <span class="hero-metric-icon">👥</span>
+                        <span class="hero-metric-text">Total Rankers</span>
+                        <span class="hero-metric-value">56</span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-metric-icon">🏆</span>
+                        <span class="hero-metric-text">Top 100</span>
+                        <span class="hero-metric-value">10</span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-metric-icon">📍</span>
+                        <span class="hero-metric-text"> Centers</span>
+                        <span class="hero-metric-value">9</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="section animate-fade-in delay-100">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-dot"></span>
+                    Performance Overview
+                </h2>
+                <p class="section-tagline">Rank 1 – 1000 split across bands</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-info">
+                            <p class="stat-label">Total DBMCI Rankers</p>
+                            <p class="stat-value">56</p>
+                            <p class="stat-meta">Within INICET Rank 1-1000</p>
+                        </div>
+                        <div class="stat-icon blue">👥</div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill blue" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-info">
+                            <p class="stat-label">Top 100 Ranks</p>
+                            <p class="stat-value">10</p>
+                            <!-- <p class="stat-meta">Prime bracket 1–100</p> -->
+                        </div>
+                        <div class="stat-icon green">🏆</div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill green" style="width: 17.8%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-info">
+                            <p class="stat-label">Rank 101-500</p>
+                            <p class="stat-value">27</p>
+                            <!-- <p class="stat-meta">Strong middle cluster</p> -->
+                        </div>
+                        <div class="stat-icon amber">🎯</div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill amber" style="width: 48.2%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-info">
+                            <p class="stat-label">Rank 501-1000</p>
+                            <p class="stat-value">19</p>
+                            <!-- <p class="stat-meta">Emerging contenders</p> -->
+                        </div>
+                        <div class="stat-icon rose">📈</div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill rose" style="width: 33.9%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rank Distribution Card -->
+            <div class="rank-distribution-card">
+                <div class="rank-card-header">
+                    <h3 class="rank-card-title">Rank Distribution Analysis (1-1000)</h3>
+                    <!-- <p class="rank-card-sub">Visual share of DBMCI rankers in each band</p> -->
+                </div>
+                <div class="rank-list">
+                    <div class="rank-item">
+                        <span class="rank-badge rb-1">1-100</span>
+                        <div class="rank-bar-track">
+                            <div class="rank-bar-fill" style="width: 17.9%; background: linear-gradient(90deg, #f59e0b, #f97316);">
+                                <span>17.9%</span>
+                            </div>
+                        </div>
+                        <span class="rank-count">10</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-badge rb-2">101-300</span>
+                        <div class="rank-bar-track">
+                            <div class="rank-bar-fill" style="width: 30.4%; background: linear-gradient(90deg, #10b981, #14b8a6);">
+                                <span>30.4%</span>
+                            </div>
+                        </div>
+                        <span class="rank-count">17</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-badge rb-3">301-500</span>
+                        <div class="rank-bar-track">
+                            <div class="rank-bar-fill" style="width: 17.9%; background: linear-gradient(90deg, #06b6d4, #3b82f6);">
+                                <span>17.9%</span>
+                            </div>
+                        </div>
+                        <span class="rank-count">10</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-badge rb-4">501-1000</span>
+                        <div class="rank-bar-track">
+                            <div class="rank-bar-fill" style="width: 33.9%; background: linear-gradient(90deg, #6366f1, #8b5cf6);">
+                                <span>33.9%</span>
+                            </div>
+                        </div>
+                        <span class="rank-count">19</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLANS SECTION -->
+        <section id="plans" class="section animate-fade-in delay-200">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-dot"></span>
+                    Plans (Rank 1-1000)
+                </h2>
+                <p class="section-tagline">How toppers are distributed across DBMCI offerings</p>
+            </div>
+
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">👥</div>
+                        <h3 class="plan-name">F2F (Face-to-Face)</h3>
+                    </div>
+                    <p class="plan-desc">In-person classroom coaching</p>
+                    <span class="plan-badge">26 Rankers</span>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">📅</div>
+                        <h3 class="plan-name">Live T&D</h3>
+                    </div>
+                    <p class="plan-desc">Test & Discussions live</p>
+                    <span class="plan-badge">12 Rankers</span>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">🎥</div>
+                        <h3 class="plan-name">Live 360</h3>
+                    </div>
+                    <p class="plan-desc">Guided Learning</p>
+                    <span class="plan-badge">11 Rankers</span>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">📖</div>
+                        <h3 class="plan-name">Regular Batch</h3>
+                    </div>
+                    <p class="plan-desc">Older Live/Recorded Classes</p>
+                    <span class="plan-badge">2 Rankers</span>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">📚</div>
+                        <h3 class="plan-name">Foundation Batch</h3>
+                    </div>
+                    <p class="plan-desc">Live Classes</p>
+                    <span class="plan-badge">2 Rankers</span>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">💎</div>
+                        <h3 class="plan-name">Advance Plus/Essential</h3>
+                    </div>
+                    <p class="plan-desc">Pre-recorded content/Qbank</p>
+                    <span class="plan-badge">2 Rankers</span>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">🌱</div>
+                        <h3 class="plan-name">Pre-Foundation Batch</h3>
+                    </div>
+                    <p class="plan-desc">Live Classes</p>
+                    <span class="plan-badge">1 Ranker</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHARTS SECTION -->
+        <section id="charts" class="section animate-fade-in delay-300">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-dot"></span>
+                    Distribution Analysis
+                </h2>
+                <!-- <p class="section-tagline">Macro view of rank bands and plan mix</p> -->
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Rank Range Distribution</h3>
+                    <canvas id="donutChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Plan Distribution (Rank 1-1000)</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- F2F CENTERS SECTION -->
+        <section id="centers" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-dot"></span>
+                    F2F Center Performance
+                </h2>
+                <p class="section-tagline">Rank-wise distribution across physical centers</p>
+            </div>
+
+            <div class="centers-grid">
+                <div class="center-card">
+                    <h3 class="center-title">
+                        <span>🥇</span>
+                        <span>Rank 1-100</span>
+                    </h3>
+                    <div class="center-list">
+                        <div class="center-item">
+                            <span class="center-name">Delhi</span>
+                            <span class="count-badge high">5</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Vijayawada</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="center-card">
+                    <h3 class="center-title">
+                        <span>🥈</span>
+                        <span>Rank 101-500</span>
+                    </h3>
+                    <div class="center-list">
+                        <div class="center-item">
+                            <span class="center-name">Delhi</span>
+                            <span class="count-badge mid">4</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Hyderabad</span>
+                            <span class="count-badge low">2</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Bangalore</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Kolkata</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Vishakhapatnam</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Vizag</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Bhubaneswar</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="center-card">
+                    <h3 class="center-title">
+                        <span>🥉</span>
+                        <span>Rank 501-1000</span>
+                    </h3>
+                    <div class="center-list">
+                        <div class="center-item">
+                            <span class="center-name">Bangalore</span>
+                            <span class="count-badge low">3</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Delhi</span>
+                            <span class="count-badge low">2</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Kolkata</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Hyderabad</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Vizag</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                        <div class="center-item">
+                            <span class="center-name">Vijayawada</span>
+                            <span class="count-badge min">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Bubbles -->
+            <div class="bubbles-card">
+                <div class="rank-card-header">
+                    <h3 class="rank-card-title">Rankers By Centers</h3>
+                    <!-- <p class="rank-card-sub">Relative weight of each face-to-face center</p> -->
+                </div>
+                <div class="bubble-row">
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #ef4444, #f97316);">
+                        Delhi
+                        <div class="bubble-count">11</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #3b82f6, #10b981);">
+                        Bangalore
+                        <div class="bubble-count">4</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+                        Hyderabad
+                        <div class="bubble-count">3</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">
+                        Vizag
+                        <div class="bubble-count">2</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                        Vijayawada
+                        <div class="bubble-count">2</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #f97316, #f43f5e);">
+                        Kolkata
+                        <div class="bubble-count">2</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+                        Vishakhapatnam
+                        <div class="bubble-count">1</div>
+                    </div>
+                    <div class="center-bubble" style="background: linear-gradient(135deg, #94a3b8, #cbd5e1); color: #1e293b;">
+                        Bhubaneswar
+                        <div class="bubble-count">1</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERVIEWS SECTION -->
+        <section id="interviews" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-dot"></span>
+                    Interviews (Ranker Spotlight)
+                </h2>
+                <p class="section-tagline">Listen to toppers talk through their journey</p>
+            </div>
+
+            <div class="interviews-grid">
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-avatar">A</div>
+                        <div class="interview-info">
+                            <h3>Abhinav <span class="spotlight-badge">Spotlight</span></h3>
+                            <span class="interview-rank">🏆 Rank 3</span>
+                        </div>
+                    </div>
+                    <div class="interview-details">
+                        <div class="interview-row">
+                            <span>📍 AIIMS Delhi</span>
+                        </div>
+                        <div class="interview-row">
+                            <span>📚 F2F Delhi</span>
+                            <a href="https://www.youtube.com/watch?v=QacxB4cdmnI" target="_blank" class="youtube-btn" title="Watch Interview">▶️</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-avatar">S</div>
+                        <div class="interview-info">
+                            <h3>Shreyas <span class="spotlight-badge">Spotlight</span></h3>
+                            <span class="interview-rank">🏆 Rank 10</span>
+                        </div>
+                    </div>
+                    <div class="interview-details">
+                        <div class="interview-row">
+                            <span>📍 AIIMS Delhi</span>
+                        </div>
+                        <div class="interview-row">
+                            <span>📚 F2F Delhi</span>
+                            <a href="https://www.youtube.com/watch?v=7kz8ABBfufc" target="_blank" class="youtube-btn" title="Watch Interview">▶️</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-avatar">S</div>
+                        <div class="interview-info">
+                            <h3>Soham Pincha <span class="spotlight-badge">Spotlight</span></h3>
+                            <span class="interview-rank">🏆 Rank 20</span>
+                        </div>
+                    </div>
+                    <div class="interview-details">
+                        <div class="interview-row">
+                            <span>📍 AIIMS Delhi</span>
+                        </div>
+                        <div class="interview-row">
+                            <span>📚 F2F Delhi</span>
+                            <a href="https://www.youtube.com/watch?v=koYjruTiR_Q" target="_blank" class="youtube-btn" title="Watch Interview">▶️</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-avatar">P</div>
+                        <div class="interview-info">
+                            <h3>Pooja V</h3>
+                            <span class="interview-rank">🏆 Rank 65</span>
+                        </div>
+                    </div>
+                    <div class="interview-details">
+                        <div class="interview-row">
+                            <span>📍 JIPMER Puducherry</span>
+                        </div>
+                        <div class="interview-row">
+                            <span>📚 Live T&D</span>
+                            <a href="https://www.youtube.com/watch?v=0lsisB7K20Y" target="_blank" class="youtube-btn" title="Watch Interview">▶️</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-avatar">A</div>
+                        <div class="interview-info">
+                            <h3>Anustup</h3>
+                            <span class="interview-rank">🏆 Rank 68</span>
+                        </div>
+                    </div>
+                    <div class="interview-details">
+                        <div class="interview-row">
+                            <span>📍 AIIMS Delhi</span>
+                        </div>
+                        <div class="interview-row">
+                            <span>📚 F2F Delhi</span>
+                            <a href="https://www.youtube.com/watch?v=SPyTTvPhLjg" target="_blank" class="youtube-btn" title="Watch Interview">▶️</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-header">
+                        <div class="interview-avatar">A</div>
+                        <div class="interview-info">
+                            <h3>Aishwarya Bhat</h3>
+                            <span class="interview-rank">🏆 Rank 83</span>
+                        </div>
+                    </div>
+                    <div class="interview-details">
+                        <div class="interview-row">
+                            <span>📍 BMCRI Bangalore</span>
+                        </div>
+                        <div class="interview-row">
+                            <span>📚 Live 360</span>
+                            <a href="https://www.youtube.com/watch?v=B51IQ3yuM04" target="_blank" class="youtube-btn" title="Watch Interview">▶️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- RANKERS APPRECIATION SECTION -->
+<section id="appreciation" class="section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="section-dot"></span>
+            Rankers Appreciation
+        </h2>
+        <p class="section-tagline">
+            Gifts, messages & screenshots shared by our INICET rankers
+        </p>
+    </div>
+
+    <div class="appreciation-masonry">
+        <!-- just change or remove cards if you have fewer images -->
+        <figure class="app-card">
+            <img src="1.jpeg" alt="Ranker appreciation 1" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="2.jpeg" alt="Ranker appreciation 2" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="3.jpeg" alt="Ranker appreciation 3" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="4.jpeg" alt="Ranker appreciation 4" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="5.jpeg" alt="Ranker appreciation 5" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="6.jpeg" alt="Ranker appreciation 6" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="7.jpeg" alt="Ranker appreciation 7" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="8.jpeg" alt="Ranker appreciation 8" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="9.jpeg" alt="Ranker appreciation 9" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="10.jpeg" alt="Ranker appreciation 10" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="11.jpeg" alt="Ranker appreciation 11" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="12.jpeg" alt="Ranker appreciation 12" class="app-img">
+        </figure>
+
+        <figure class="app-card">
+            <img src="13.jpeg" alt="Ranker appreciation 13" class="app-img">
+        </figure>
+    </div>
+</section>
+
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-dot"></span>
+                    Testimonials
+                </h2>
+                <p class="section-tagline">Real words from INICET aspirants</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card testimonial-rose">
+                    <span class="testimonial-rank">Rank 157</span>
+                    <p class="testimonial-text">
+                        Live tnd classes helped with <span class="highlight highlight-yellow">revisions</span> and <span class="highlight highlight-yellow">identify my weak areas</span>.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-cyan">
+                    <span class="testimonial-rank">Rank 254</span>
+                    <p class="testimonial-text">
+                        Thanking you for your <span class="highlight highlight-yellow">support throughout this journey</span>
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-amber">
+                    <span class="testimonial-rank">Rank 262</span>
+                    <p class="testimonial-text">
+                        It's was a <span class="highlight highlight-orange">very beautiful journey</span> with DBMCI. I started it from Feb as a DBMCI online live class student and <span class="highlight highlight-orange">really thank DBMCI</span> for this
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-emerald">
+                    <span class="testimonial-rank">Rank 445</span>
+                    <p class="testimonial-text">
+                        <span class="highlight highlight-yellow">Grateful to DBMCI</span> specially Dr Ashwani sir for anatomy.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-rose">
+                    <span class="testimonial-rank">Rank 502</span>
+                    <p class="testimonial-text">
+                        Bhatia classes <span class="highlight highlight-shadow">really helped me a lot</span>, specially surgery, medicine. The videos made my concept <span class="highlight highlight-yellow">so much clear</span> that <span class="highlight highlight-shadow">helped me eventually</span>.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-cyan">
+                    <span class="testimonial-rank">Rank 524</span>
+                    <p class="testimonial-text">
+                        From AIR 907 in May 2025 to 524 in Nov 2025, a very up and down journey, but ultimately <span class="highlight highlight-yellow">everything ends well</span>.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-amber">
+                    <span class="testimonial-rank">Rank 603</span>
+                    <p class="testimonial-text">
+                        For me it's before and after themeem sirs class…. It made a <span class="highlight highlight-orange">huge difference</span>… His <span class="highlight highlight-orange">passion for medicine</span> made me <span class="highlight highlight-orange">push my limits</span> …to give every bit of me into preparation.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-emerald">
+                    <span class="testimonial-rank">Rank 781</span>
+                    <p class="testimonial-text">
+                        From not qualifying to 12k to securing rank 781 — INICET has been a long climb, but <span class="highlight highlight-yellow">consistency and resilience made it possible</span>.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-rose">
+                    <span class="testimonial-rank">Rank 1682</span>
+                    <p class="testimonial-text">
+                        Dbmci test and discussion is the <span class="highlight highlight-yellow">best thing</span> which gave me <span class="highlight highlight-yellow">extra 10 to 11 questions</span>.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-cyan">
+                    <span class="testimonial-rank">Rank 1867</span>
+                    <p class="testimonial-text">
+                        <span class="highlight highlight-yellow">Previous year topic based</span> as always.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-amber">
+                    <span class="testimonial-rank">Rank 2897</span>
+                    <p class="testimonial-text">
+                        From rank 22k in neet to 2897.. Not a great rank but the <span class="highlight highlight-orange">improvement is what I needed</span>. <span class="highlight highlight-orange">Thriving to do better everyday!</span>
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-emerald">
+                    <span class="testimonial-rank">Rank 9010</span>
+                    <p class="testimonial-text">
+                        It was a <span class="highlight highlight-yellow">nice journey</span>, <span class="highlight highlight-yellow">enjoyed each and every class</span>…
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-rose">
+                    <span class="testimonial-rank">Rank 12190</span>
+                    <p class="testimonial-text">
+                        In Neet 2025 scored 1lakh+ … Studied <span class="highlight highlight-shadow">hard for 3 months</span> with DBMCI and gave my INICET November session.. I scored <span class="highlight highlight-yellow">much better rank</span>. <span class="highlight highlight-yellow">Gained a lot of knowledge and confidence</span>.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-cyan">
+                    <span class="testimonial-rank">Rank 18975</span>
+                    <p class="testimonial-text">
+                        I am <span class="highlight highlight-yellow">happy</span> that I got <span class="highlight highlight-yellow">much better rank</span> than the last attempt. This rank is my <span class="highlight highlight-yellow">confidence booster</span> for what I'm targeting next year May INI CET.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-amber">
+                    <span class="testimonial-rank">Rank 22960</span>
+                    <p class="testimonial-text">
+                        Started post internship but <span class="highlight highlight-orange">satisfied with result</span> as I only studied for 1-2 months.
+                    </p>
+                </div>
+
+                <div class="testimonial-card testimonial-violet testimonial-span-2">
+                    <span class="testimonial-rank">Rank 157</span>
+                    <p class="testimonial-text">
+                        I came to know about live tnd through instagram. I had watched some of the one shot sessions on YouTube before my NEET PG… Tnd helped me <span class="highlight highlight-shadow">prepare, revise, and clear my concepts</span>.
+                    </p>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p>© 2025 INICET Rankers Dashboard • DBMCI </p>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<script>
+    // register datalabels plugin globally
+    Chart.register(ChartDataLabels);
+
+    // ===================== CHARTS =====================
+const chartTextColor = '#475569';
+const chartGridColor = '#e2e8f0';
+
+// Donut Chart - Rank Distribution
+const donutCtx = document.getElementById('donutChart').getContext('2d');
+new Chart(donutCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['1-100', '101-500', '501-1000', '1000-5000', '5000+'],
+        datasets: [{
+            data: [10, 27, 19, 41, 63],
+            backgroundColor: [
+                '#10b981',
+                '#3b82f6',
+                '#6366f1',
+                '#94a3b8',
+                '#cbd5e1'
+            ],
+            borderWidth: 0,
+            hoverOffset: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        cutout: '65%',
+        plugins: {
+            // ✅ LABELS ON DONUT (percentage)
+            datalabels: {
+                color: '#0f172a',
+                font: {
+                    family: 'Plus Jakarta Sans',
+                    weight: '600',
+                    size: 10
+                },
+                formatter: (value, ctx) => {
+                    const data = ctx.chart.data.datasets[0].data;
+                    const total = data.reduce((a, b) => a + b, 0);
+                    const pct = ((value / total) * 100).toFixed(1);
+                    return pct + '%';
+                },
+                anchor: 'center',
+                align: 'center'
+            },
+            title: {
+                display: true,
+                text: 'DBMCI Rankers by Rank Band',
+                color: chartTextColor,
+                font: { size: 13, weight: '600', family: 'Plus Jakarta Sans' },
+                padding: { bottom: 16 }
+            },
+            legend: {
+                position: 'bottom',
+                labels: {
+                    color: chartTextColor,
+                    padding: 16,
+                    font: { size: 12, family: 'Plus Jakarta Sans' },
+                    usePointStyle: true,
+                    pointStyle: 'circle'
+                }
+            },
+            tooltip: {
+                backgroundColor: '#1e293b',
+                titleFont: { family: 'Plus Jakarta Sans', weight: '600' },
+                bodyFont: { family: 'Plus Jakarta Sans' },
+                cornerRadius: 8,
+                padding: 12,
+                callbacks: {
+                    label: function(context) {
+                        const label = context.label || '';
+                        const value = context.parsed;
+                        const data = context.chart.data.datasets[0].data;
+                        const total = data.reduce((a, b) => a + b, 0);
+                        const pct = ((value / total) * 100).toFixed(1);
+                        return `${label}: ${value} (${pct}%)`;
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Bar Chart - Plan Distribution
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+    type: 'bar',
+    data: {
+        labels: ['F2F', 'Live T&D', 'Live 360', 'Regular', 'Foundation', 'Pre Foundation', 'Essential', 'Advance Plus'],
+        datasets: [{
+            label: 'Number of Rankers',
+            data: [26, 12, 11, 2, 2, 1, 1, 1],
+            backgroundColor: [
+                'rgba(59, 130, 246, 0.85)',
+                'rgba(20, 184, 166, 0.85)',
+                'rgba(99, 102, 241, 0.85)',
+                'rgba(168, 162, 158, 0.85)',
+                'rgba(245, 158, 11, 0.85)',
+                'rgba(244, 63, 94, 0.85)',
+                'rgba(16, 185, 129, 0.85)',
+                'rgba(139, 92, 246, 0.85)'
+            ],
+            borderRadius: 8,
+            borderSkipped: false,
+            hoverBackgroundColor: [
+                'rgba(59, 130, 246, 1)',
+                'rgba(20, 184, 166, 1)',
+                'rgba(99, 102, 241, 1)',
+                'rgba(168, 162, 158, 1)',
+                'rgba(245, 158, 11, 1)',
+                'rgba(244, 63, 94, 1)',
+                'rgba(16, 185, 129, 1)',
+                'rgba(139, 92, 246, 1)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            // ✅ LABELS ON TOP OF BARS (exact count)
+            datalabels: {
+                anchor: 'end',
+                align: 'end',
+                color: '#0f172a',
+                font: {
+                    family: 'Plus Jakarta Sans',
+                    size: 10,
+                    weight: '600'
+                },
+                formatter: (value) => value
+            },
+            title: {
+                display: true,
+                text: 'Rankers split across DBMCI plans',
+                color: chartTextColor,
+                font: { size: 13, weight: '600', family: 'Plus Jakarta Sans' },
+                padding: { bottom: 16 }
+            },
+            legend: {
+                display: false
+            },
+            tooltip: {
+                backgroundColor: '#1e293b',
+                titleFont: { family: 'Plus Jakarta Sans', weight: '600' },
+                bodyFont: { family: 'Plus Jakarta Sans' },
+                cornerRadius: 8,
+                padding: 12,
+                callbacks: {
+                    label: function(context) {
+                        return `${context.raw} rankers`;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 30,
+                ticks: {
+                    color: chartTextColor,
+                    stepSize: 5,
+                    font: { family: 'Plus Jakarta Sans', size: 11 }
+                },
+                grid: {
+                    color: chartGridColor,
+                    drawBorder: false
+                },
+                title: {
+                    display: true,
+                    text: 'Number of Rankers',
+                    color: chartTextColor,
+                    font: { size: 11, weight: '600', family: 'Plus Jakarta Sans' }
+                }
+            },
+            x: {
+                ticks: {
+                    color: chartTextColor,
+                    font: { family: 'Plus Jakarta Sans', size: 10 },
+                    maxRotation: 45,
+                    minRotation: 45
+                },
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.stat-card, .plan-card, .center-card, .interview-card, .testimonial-card, .app-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+    observer.observe(el);
+});
+
+</script>
+</body>
+</html>
